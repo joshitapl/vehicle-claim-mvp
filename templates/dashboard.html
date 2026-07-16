@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claim History — ClaimAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav>
+    <strong>INSURE TECH</strong>
+    <div>
+      <a href="/">New Claim</a>
+      <a href="/dashboard">Claim History</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero card">
+      <div class="logo">INSURE TECH</div>
+      <h1>Claims Dashboard</h1>
+      <p>Track every submission with decision status, AI confidence, and fraud scoring in one streamlined workspace.</p>
+      <div class="trust-strip">
+        <div class="badge">Real-Time Updates</div>
+        <div class="badge">Decision Insights</div>
+        <div class="badge">Risk Visibility</div>
+        <div class="badge">Auditable Timeline</div>
+      </div>
+    </section>
+
+    <div class="card">
+      <h2>Claim History</h2>
+      <label>Filter by decision</label>
+      <select id="filterDecision">
+        <option value="">All</option>
+        <option value="APPROVE">Approve</option>
+        <option value="REVIEW">Review</option>
+        <option value="REJECT">Reject</option>
+      </select>
+
+      <table id="claimsTable">
+        <thead>
+          <tr>
+            <th>Claim ID</th><th>Policy</th><th>Claimant</th><th>Vehicle</th>
+            <th>Cost Est.</th><th>Confidence</th><th>Fraud Score</th><th>Decision</th><th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="claimsBody"></tbody>
+      </table>
+    </div>
+
+    <footer>
+      <p><strong>INSURE TECH</strong> · Claim operations intelligence for modern insurance teams.</p>
+      <p>
+        <a href="/">Create New Claim</a> |
+        <a href="/dashboard">Refresh Dashboard</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File a Claim — AI Damage Assessment</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav>
+    <strong>INSURE TECH</strong>
+    <div>
+      <a href="/">New Claim</a>
+      <a href="/dashboard">Claim History</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero card">
+      <div class="logo">INSURE TECH</div>
+      <h1>Settle Vehicle Claims with AI-First Precision</h1>
+      <p>From upload to recommendation in minutes. INSURE TECH automates damage assessment, fraud checks, and smart claim decisions with modern, reliable workflows.</p>
+      <div>
+        <a class="btn" href="#claim-form-card">Start a New Claim</a>
+        <a class="btn" href="/dashboard" style="margin-left:10px;background:linear-gradient(130deg,#1f355f,#3b5f9a)">View Dashboard</a>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="badge">AI Powered</div>
+      <div class="badge">Secure</div>
+      <div class="badge">Fast</div>
+      <div class="badge">Smart Reports</div>
+    </section>
+
+    <section class="timeline" style="margin-top:20px;">
+      <article class="step">
+        <strong>1</strong>
+        <h3>Submit</h3>
+        <p>Enter policy and claimant details with a damage photo.</p>
+      </article>
+      <article class="step">
+        <strong>2</strong>
+        <h3>Analyze</h3>
+        <p>AI detects impacted parts and estimates severity.</p>
+      </article>
+      <article class="step">
+        <strong>3</strong>
+        <h3>Score</h3>
+        <p>Fraud and policy checks run automatically.</p>
+      </article>
+      <article class="step">
+        <strong>4</strong>
+        <h3>Decide</h3>
+        <p>Get an instant recommendation and structured output.</p>
+      </article>
+    </section>
+
+    <section class="feature-grid" style="margin-top:20px;">
+      <article class="feature">
+        <h3>Computer Vision</h3>
+        <p>Detects visible damage zones from uploaded images.</p>
+      </article>
+      <article class="feature">
+        <h3>Cost Intelligence</h3>
+        <p>Generates repair cost estimates in real time.</p>
+      </article>
+      <article class="feature">
+        <h3>Fraud Signals</h3>
+        <p>Flags suspicious submission patterns early.</p>
+      </article>
+      <article class="feature">
+        <h3>Smart Reports</h3>
+        <p>Presents decision-ready summaries for adjusters.</p>
+      </article>
+    </section>
+
+    <section class="stat-grid">
+      <div class="stat">
+        <div class="value">95%+</div>
+        <div class="label">Assessment Consistency</div>
+      </div>
+      <div class="stat">
+        <div class="value">&lt;2 min</div>
+        <div class="label">Average Processing</div>
+      </div>
+      <div class="stat">
+        <div class="value">4x</div>
+        <div class="label">Faster Triage</div>
+      </div>
+      <div class="stat">
+        <div class="value">24/7</div>
+        <div class="label">Platform Availability</div>
+      </div>
+    </section>
+
+    <div id="claim-form-card" class="card">
+      <h2>Submit a Vehicle Damage Claim</h2>
+      <p style="color:var(--muted)">Upload a photo of the damage — our AI will identify affected parts, estimate repair cost, and give an instant recommendation.</p>
+
+      <form id="claimForm">
+        <label>Policy Number</label>
+        <input type="text" id="policy_number" placeholder="e.g. POL-2024-0091" required>
+
+        <label>Claimant Name</label>
+        <input type="text" id="claimant_name" placeholder="e.g. Ananya Rao" required>
+
+        <label>Vehicle Registration Number</label>
+        <input type="text" id="vehicle_reg_number" placeholder="e.g. TN 07 AB 1234" required>
+
+        <label>Damage Photo</label>
+        <input type="file" id="image" accept="image/png, image/jpeg, image/webp" required>
+        <img id="preview" alt="preview">
+
+        <button type="submit" id="submitBtn">Analyze Damage</button>
+      </form>
+
+      <div id="status"></div>
+    </div>
+
+    <footer>
+      <p><strong>INSURE TECH</strong> · AI-powered motor claims workflow platform.</p>
+      <p>
+        <a href="/">New Claim</a> |
+        <a href="/dashboard">Claim History</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

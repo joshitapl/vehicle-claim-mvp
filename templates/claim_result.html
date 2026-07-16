@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claim Result — ClaimAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav>
+    <strong>🛡️ INSURETECH AI</strong>
+    <div>
+      <a href="/home">New Claim</a>
+      <a href="/dashboard">Claim History</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero card">
+      <div class="logo">🛡️ INSURETECH AI</div>
+      <h1>Claim Assessment</h1>
+      <p>AI-generated claim intelligence with detailed damage analysis, estimated costs, and fraud insights.</p>
+      <div class="trust-strip">
+        <div class="badge">AI Assessment</div>
+        <div class="badge">Fraud Scoring</div>
+        <div class="badge">Decision Engine</div>
+        <div class="badge">Instant Reports</div>
+      </div>
+    </section>
+
+    <div id="resultContainer" data-claim-uid="{{ claim_uid }}">
+    <div class="card">Loading claim details…</div>
+</div>
+
+<div style="text-align:center;margin-top:30px;">
+    <a href="/download-report/{{ claim_uid }}">
+        <button class="btn">
+            📄 Download Claim Report
+        </button>
+    </a>
+</div>
+
+    <footer>
+      <p><strong>INSURE TECH</strong> · Secure AI-driven claims processing.</p>
+      <p>
+        <a href="/home">Submit Another Claim</a>
+        <a href="/dashboard">Back to Dashboard</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

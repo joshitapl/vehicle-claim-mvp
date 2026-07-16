@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: vehicle_claims
+      MYSQL_USER: claim_user
+      MYSQL_PASSWORD: ${DB_PASSWORD:-change-me}
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-change-this}
+      FLASK_ENV: production
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: claim_user
+      DB_PASSWORD: ${DB_PASSWORD:-change-me}
+      DB_NAME: vehicle_claims
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      UPLOAD_FOLDER: uploads
+      MAX_UPLOAD_MB: 8
+    ports:
+      - "5000:5000"
+    volumes:
+      - uploads_data:/app/uploads
+
+volumes:
+  db_data:
+  uploads_data:
